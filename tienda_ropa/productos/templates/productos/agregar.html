@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFR - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ======== HEADER ======== */
+        header {
+            background: linear-gradient(to right, #000, #1a1a1a, #000);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            border-bottom: 2px solid #333;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #fff, transparent);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            letter-spacing: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, #ccc, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #999;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* ======== CONTENIDO PRINCIPAL ======== */
+        main {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            padding: 50px 40px;
+            position: relative;
+            flex: 1;
+        }
+
+        main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #000, #666, #000);
+            border-radius: 16px 16px 0 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #000;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 20px;
+            color: #222;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, textarea {
+            padding: 14px 16px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #000;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+            transform: translateY(-1px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        button {
+            margin-top: 35px;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #000 0%, #2a2a2a 100%);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #2a2a2a 0%, #000 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .volver {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .volver:hover {
+            background-color: #f5f5f5;
+            transform: translateX(-5px);
+        }
+
+        /* ======== FOOTER ======== */
+        footer {
+            background: linear-gradient(to right, #000, #1a1a1a, #000);
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: auto;
+            font-size: 0.9rem;
+            border-top: 2px solid #333;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+        }
+
+        footer p {
+            letter-spacing: 1px;
+            color: #999;
+        }
+
+        /* ======== RESPONSIVE ======== */
+        @media (max-width: 640px) {
+            main {
+                margin: 30px 20px;
+                padding: 35px 25px;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+                letter-spacing: 5px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ======== HEADER ======== -->
+    <header>
+        <h1>INFR</h1>
+        <p>Panel de Administración</p>
+    </header>
+
+    <!-- ======== FORMULARIO ======== -->
+    <main>
+        <h2>Agregar Nuevo Producto</h2>
+        <form method="POST" action="{% url 'guardar_producto' %}">
+            {% csrf_token %}
+
+            <label for="nombre">Nombre del producto:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Sudadera Oversize" required>
+
+            <label for="precio">Precio ($):</label>
+            <input type="number" id="precio" name="precio" step="0.01" placeholder="Ej. 499.99" required>
+
+            <label for="stock">Cantidad en stock:</label>
+            <input type="number" id="stock" name="stock" min="0" placeholder="Ej. 25" required>
+
+            <label for="descuento">Descuento (%):</label>
+            <input type="number" name="descuento" id="descuento" min="0" max="100" value="0">
+
+
+            <label for="descripcion">Descripción:</label>
+            <textarea id="descripcion" name="descripcion" rows="3" placeholder="Ej. Sudadera cómoda de algodón."></textarea>
+
+            <button type="submit">Guardar Producto</button>
+        </form>
+
+        <a href="{% url 'admin_view' %}" class="volver">⬅ Volver al Panel</a>
+    </main>
+
+    <!-- ======== FOOTER ======== -->
+    <footer>
+        <p>&copy; 2025 INFR. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

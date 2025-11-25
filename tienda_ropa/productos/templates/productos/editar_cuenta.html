@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Cuenta</title>
+    <style>
+        body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.75), rgba(10, 10, 10, 0.9)),
+        url('https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1950&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    min-height: 100vh;
+}form { max-width: 500px; margin: auto; background: #222; padding: 20px; border-radius: 10px; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; border: none; border-radius: 5px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 10px 20px; background: #228b22; border: none; color: white; border-radius: 6px; font-weight: bold; }
+        button:hover { background: #1a6b1a; }
+        a { color: #ccc; text-decoration: none; display: block; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Editar Usuario</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Usuario:</label>
+        <input type="text" name="usuario" value="{{ usuario.usuario }}" required>
+
+        <label>Nombre:</label>
+        <input type="text" name="nombre" value="{{ usuario.nombre }}" required>
+
+        <label>Apellido Paterno:</label>
+        <input type="text" name="apellido_paterno" value="{{ usuario.apellido_paterno }}">
+
+        <label>Apellido Materno:</label>
+        <input type="text" name="apellido_materno" value="{{ usuario.apellido_materno }}">
+
+        <label>Edad:</label>
+        <input type="number" name="edad" value="{{ usuario.edad }}">
+
+        <label>Correo:</label>
+        <input type="email" name="correo" value="{{ usuario.correo }}">
+
+        <label>Contraseña:</label>
+        <input type="text" name="contraseña" value="{{ usuario.contraseña }}">
+
+        <button type="submit">Guardar Cambios</button>
+        <a href="{% url 'cuentas_view' %}">⬅️ Cancelar</a>
+    </form>
+</body>
+</html>

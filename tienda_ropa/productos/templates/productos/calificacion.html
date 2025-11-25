@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Califícanos - INFR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background:
+            linear-gradient(rgba(0, 0, 0, 0.75), rgba(10, 10, 10, 0.9)),
+            url('https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1950&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding: 20px;
+    }
+    .calificacion-container {
+        background: #111;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+        width: 90%;
+        max-width: 500px;
+        text-align: center;
+    }
+    h1 {
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #fff, #ccc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 900;
+        letter-spacing: 3px;
+    }
+    .stars {
+        font-size: 2.5rem;
+        color: #555;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    .stars span {
+        transition: color 0.3s ease;
+    }
+    .stars span:hover,
+    .stars span.active {
+        color: gold;
+    }
+    textarea {
+        width: 100%;
+        margin-top: 20px;
+        border-radius: 8px;
+        border: none;
+        padding: 10px;
+        resize: none;
+        background: #222;
+        color: #fff;
+    }
+    textarea::placeholder {
+        color: #888;
+    }
+    .btn-enviar {
+        margin-top: 25px;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #1a6b1a 0%, #228b22 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .btn-enviar:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(135deg, #228b22 0%, #1a6b1a 100%);
+    }
+    .mensaje {
+        margin-top: 15px;
+        color: #4CAF50;
+        font-weight: 600;
+    }
+    </style>
+</head>
+<body>
+    <div class="calificacion-container">
+        <h1>⭐ Califícanos ⭐</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="stars" id="stars">
+                <span data-value="1">★</span>
+                <span data-value="2">★</span>
+                <span data-value="3">★</span>
+                <span data-value="4">★</span>
+                <span data-value="5">★</span>
+            </div>
+            <input type="hidden" name="estrellas" id="ratingValue">
+            
+            <textarea name="comentario" rows="4" placeholder="Deja tu comentario (opcional)"></textarea>
+            
+            <button type="submit" class="btn-enviar">Enviar Calificación</button>
+            
+            {% if mensaje %}
+            <p class="mensaje">{{ mensaje }}</p>
+            {% endif %}
+        </form>
+    </div>
+
+    <script>
+        const stars = document.querySelectorAll("#stars span");
+        const ratingValue = document.getElementById("ratingValue");
+
+        stars.forEach(star => {
+            star.addEventListener("click", () => {
+                const value = star.getAttribute("data-value");
+                ratingValue.value = value;
+                stars.forEach(s => s.classList.remove("active"));
+                for (let i = 0; i < value; i++) {
+                    stars[i].classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

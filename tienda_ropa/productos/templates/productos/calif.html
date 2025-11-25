@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calificaciones - Panel INFR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .btn-dark {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            border: 2px solid #444;
+            color: #ffd700;
+            font-weight: 600;
+            padding: 10px 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-dark:hover {
+            background: linear-gradient(135deg, #3d3d3d 0%, #2a2a2a 100%);
+            border-color: #ffd700;
+            color: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .table-container {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid #333;
+        }
+
+        .table {
+            margin-bottom: 0;
+            background-color: #0f0f0f;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            color: #ffd700;
+            border: none;
+            padding: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .table tbody tr {
+            background-color: #1a1a1a;
+            border-bottom: 1px solid #2d2d2d;
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background-color: #252525;
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.1);
+        }
+
+        .table tbody td {
+            color: #e0e0e0;
+            padding: 15px;
+            border: none;
+            vertical-align: middle;
+        }
+
+        .table tbody td:nth-child(2),
+        .table tbody td:nth-child(3) {
+            color: #000000;
+            background-color: #e8e8e8;
+            font-weight: 500;
+        }
+
+        .table tbody tr:nth-child(even) {
+            background-color: #1f1f1f;
+        }
+
+        .table tbody tr:nth-child(even):hover {
+            background-color: #252525;
+        }
+
+        .text-center.text-muted {
+            color: #999 !important;
+            font-style: italic;
+        }
+
+        .star-rating {
+            color: #ffd700;
+            font-size: 1.2em;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">⭐ Calificaciones de Productos</h1>
+        <div class="text-center mb-4">
+            <a href="{% url 'admin_view' %}" class="btn btn-dark">⬅ Volver al Panel</a>
+        </div>
+        <div class="table-container">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Calificación</th>
+                        <th>Comentario</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for calif in calificaciones %}
+                    <tr>
+                        <td><span class="star-rating">{{ calif.estrellas }} ⭐</span></td>
+                        <td>{{ calif.comentario }}</td>
+                        <td>{{ calif.fecha }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">No hay calificaciones registradas</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

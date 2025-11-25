@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - INFR</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.8), rgba(10, 10, 10, 0.9)),
+                url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        header {
+            background: #000;
+            color: #fff;
+            padding: 35px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            border: 2px solid #333;
+            margin-bottom: 40px;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #fff, transparent);
+            border-radius: 16px 16px 0 0;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 900;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            background: linear-gradient(to right, #fff, #ccc, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logout {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: #b22222;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        .logout:hover {
+            background: #8b0000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.6);
+        }
+
+        /* --- Navegación --- */
+        .nav-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 45px;
+        }
+
+        .nav-button {
+            background: #111;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .nav-button:hover {
+            background: #222;
+            transform: translateY(-3px);
+        }
+
+        .nav-button.primary {
+            background: linear-gradient(135deg, #1a6b1a 0%, #228b22 100%);
+        }
+
+        .nav-button.primary:hover {
+            background: linear-gradient(135deg, #228b22 0%, #1a6b1a 100%);
+        }
+
+        /* --- Tabla con Encabezado Fijo --- */
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            max-height: 70vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Contenedor del encabezado fijo */
+        .table-header {
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Contenedor del cuerpo con scroll */
+        .table-body {
+            overflow-x: auto;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .table-body::-webkit-scrollbar {
+            height: 10px;
+            width: 10px;
+        }
+
+        .table-body::-webkit-scrollbar-thumb {
+            background: #666;
+            border-radius: 8px;
+        }
+
+        .table-body::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 18px;
+            text-align: center;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #000 0%, #2a2a2a 100%);
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        td {
+            color: #222;
+            font-size: 1rem;
+        }
+
+        .button {
+            background: #000;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin: 0 4px;
+            display: inline-block;
+        }
+
+        .button:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .button.delete {
+            background: #b22222;
+        }
+
+        .button.delete:hover {
+            background: #8b0000;
+        }
+
+        .descuento-badge {
+            background: #d32f2f;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .sin-descuento {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            body { padding: 15px; }
+            header { padding: 25px; }
+            h1 { font-size: 1.8rem; }
+            .nav-buttons { flex-direction: column; gap: 10px; }
+            .nav-button { width: 100%; justify-content: center; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 12px; }
+            .logout { 
+                position: static; 
+                margin-top: 20px; 
+                display: block; 
+                text-align: center; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'logout_admin_view' %}" class="logout">🚪 Cerrar sesión</a>
+        <h1>Panel de Administración INFR</h1>
+    </header>
+
+    <div class="nav-buttons">
+        <a href="{% url 'agregar_producto' %}" class="nav-button primary">➕ Agregar Producto</a>
+        <a href="{% url 'cuentas_view' %}" class="nav-button">👥 Usuarios</a>
+        <a href="{% url 'ventas_view' %}" class="nav-button">📊 Ventas</a>
+        <a href="{% url 'calificaciones' %}" class="nav-button">⭐ Calificaciones</a>
+    </div>
+
+    <div class="table-container">
+        <div class="table-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Descuento</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in productos %}
+                    <tr>
+                        <td>{{ producto.nombre }}</td>
+                        <td>${{ producto.precio }}</td>
+                        <td>{{ producto.stock }}</td>
+                        <td>
+                            {% if producto.descuento > 0 %}
+                                <span class="descuento-badge">🔥 {{ producto.descuento }}% OFF</span>
+                            {% else %}
+                                <span class="sin-descuento">Sin oferta</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'editar_producto' producto_id=producto.id %}" class="button">✏️ Editar</a>
+                            <a href="{% url 'eliminar_producto' producto_id=producto.id %}" class="button delete" onclick="return confirm('¿Seguro que deseas eliminar este producto?')">🗑️ Eliminar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

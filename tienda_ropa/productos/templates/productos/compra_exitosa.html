@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Compra Exitosa</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.75), rgba(10, 10, 10, 0.9)),
+                url('https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .contenedor {
+            background: rgba(17, 17, 17, 0.95);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #ddd;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+        }
+        li {
+            margin: 10px 0;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        h3 {
+            margin: 30px 0 25px;
+            font-size: 1.5rem;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        /* Estilos para el formulario de email */
+        .email-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .email-section h2 {
+            color: #4CAF50;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .email-section p {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: #bbb;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+            font-weight: 600;
+            text-align: left;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a6b1a 0%, #228b22 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #228b22 0%, #1a6b1a 100%);
+            box-shadow: 0 4px 15px rgba(34, 139, 34, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .alert.success {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+        }
+        
+        .alert.error {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid #f44336;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>¡Compra Exitosa! 🛍️</h1>
+        <p>Gracias por tu compra. Estos son tus productos:</p>
+        <ul id="listaProductos">
+            {% for item in carrito %}
+            <li>{{ item.nombre }} - ${{ item.precio }}</li>
+            {% endfor %}
+        </ul>
+        <h3>Total: ${{ total }}</h3>
+        
+        <!-- Sección de email -->
+        <div class="email-section" id="emailSection">
+            <h2>📧 Recibe tu ticket de compra</h2>
+            <p>Ingresa tu correo electrónico para recibir el ticket y continuar</p>
+            
+            <div id="alertBox" class="alert"></div>
+            
+            <div class="form-group">
+                <label for="emailInput">Correo electrónico *</label>
+                <input 
+                    type="email" 
+                    id="emailInput" 
+                    placeholder="tu@email.com" 
+                    required
+                >
+            </div>
+            
+            <div class="btn-container">
+                <button class="btn btn-primary" onclick="enviarTicket()" id="btnEnviar">
+                    Enviar Ticket y Continuar
+                </button>
+            </div>
+        </div>
+        
+        <!-- Botón oculto inicialmente -->
+        <div id="volverSection" class="hidden">
+            <a href="{% url 'productos_view' %}" class="btn btn-primary">Volver al catálogo</a>
+        </div>
+    </div>
+
+    <script>
+        function mostrarAlerta(mensaje, tipo) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.textContent = mensaje;
+            alertBox.className = `alert ${tipo}`;
+            alertBox.style.display = 'block';
+            
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 5000);
+        }
+        
+        function validarEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+        
+        async function enviarTicket() {
+            const email = document.getElementById('emailInput').value.trim();
+            const btnEnviar = document.getElementById('btnEnviar');
+            
+            // Validación
+            if (!email) {
+                mostrarAlerta('Por favor ingresa tu correo electrónico', 'error');
+                return;
+            }
+            
+            if (!validarEmail(email)) {
+                mostrarAlerta('Por favor ingresa un correo electrónico válido', 'error');
+                return;
+            }
+            
+            // Deshabilitar botón y mostrar loading
+            btnEnviar.disabled = true;
+            btnEnviar.innerHTML = '<span class="loading"></span> Enviando...';
+            
+            // Preparar datos del ticket
+            const productos = [];
+            const listaItems = document.querySelectorAll('#listaProductos li');
+            listaItems.forEach(item => {
+                productos.push(item.textContent);
+            });
+            
+            const total = document.querySelector('h3').textContent;
+            
+            const datosTicket = {
+                email: email,
+                productos: productos,
+                total: total,
+                fecha: new Date().toLocaleString('es-MX')
+            };
+            
+            try {
+               
+                const response = await fetch('/api/enviar-ticket/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify(datosTicket)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Error al enviar el ticket');
+                }
+                
+                const data = await response.json();
+             
+                // Simulación de envío (quitar en producción)
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                console.log('Ticket enviado:', datosTicket);
+                
+                // Mostrar éxito
+                mostrarAlerta('✅ Ticket enviado exitosamente a ' + email, 'success');
+                
+                // Ocultar formulario y mostrar botón de volver
+                setTimeout(() => {
+                    document.getElementById('emailSection').classList.add('hidden');
+                    document.getElementById('volverSection').classList.remove('hidden');
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarAlerta('Error al enviar el ticket. Por favor intenta nuevamente.', 'error');
+                btnEnviar.disabled = false;
+                btnEnviar.textContent = 'Enviar Ticket y Continuar';
+            }
+        }
+        
+        // Permitir enviar con Enter
+        document.getElementById('emailInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                enviarTicket();
+            }
+        });
+        
+        // Función para obtener el token CSRF (para Django)
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>
